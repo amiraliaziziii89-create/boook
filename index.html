@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>Folio — کتاب‌فروشی مستقل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--ink:#f4f0e9;--muted:rgba(244,240,233,.58);--gold:#b8a58a;--fa:"Vazirmatn",sans-serif;--en:"Inter",sans-serif;--serif:"Libre Caslon Display",serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}
+body{font-family:var(--fa);-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;z-index:2;pointer-events:none}
+#stage canvas{display:block;width:100%;height:100%}
+nav{position:absolute;z-index:5;top:4.3vh;left:7vw;right:7vw;height:5vh;display:flex;align-items:center;justify-content:space-between;font-size:max(11px,.76vw);font-weight:500}
+.brand{display:flex;align-items:center;gap:.75vw;min-width:190px}
+.mark{width:clamp(25px,2.1vw,36px);height:clamp(29px,2.4vw,41px);background:var(--gold);border-radius:5px;position:relative;flex:none}
+.mark:after{content:"";position:absolute;left:32%;top:18%;width:24%;height:64%;background:#16120d;border-radius:2px}
+.brand-copy{display:flex;flex-direction:column;line-height:1.05}
+.brand-name{font-family:var(--serif);font-size:clamp(20px,1.65vw,29px);direction:ltr;letter-spacing:-.04em}
+.brand-sub{font-family:var(--en);font-size:clamp(7px,.55vw,10px);opacity:.65;letter-spacing:.08em;margin-top:3px}
+.nav-center{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2.1vw;white-space:nowrap}
+.nav-right{display:flex;align-items:center;gap:1.5vw}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+.nav-center a,.signin{opacity:.78;transition:opacity .25s}.nav-center a:hover,.signin:hover{opacity:1}
+.pill{border:0;background:#f5f1e9;color:#111;padding:.62vw 1.15vw;border-radius:999px;font-size:max(10px,.7vw);font-weight:600;transition:transform .25s,background .25s}
+.pill:hover{transform:translateY(-2px);background:white}
+.lang{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.42vw .75vw;background:transparent;font-size:11px}
+.wordmark{position:absolute;z-index:1;left:50%;top:calc(45.5vh - min(42vh,30vw)*.8);transform:translateX(-50%);font:400 min(42vh,30vw)/1 var(--serif);letter-spacing:-.045em;color:#f6f2eb;white-space:nowrap;direction:ltr;opacity:0;filter:blur(14px);pointer-events:none}
+.tagline{position:absolute;z-index:1;top:49.8vh;left:50%;transform:translateX(-50%);font-size:clamp(10px,.75vw,14px);font-weight:400;letter-spacing:.02em;color:rgba(255,255,255,.7);white-space:nowrap;opacity:0}
+.categories{position:absolute;z-index:1;top:54.5vh;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:1.75vw;white-space:nowrap;font-size:max(10px,.7vw);font-weight:500;color:rgba(255,255,255,.78);opacity:0}
+.categories a{transition:color .2s}.categories a:hover{color:white}
+.signature{position:absolute;z-index:5;bottom:2.3vh;right:3vw;color:rgba(255,255,255,.38);font:400 10px var(--en);letter-spacing:.12em;direction:ltr}
+.signature span{color:var(--gold);opacity:.9}
+.corner-note{position:absolute;z-index:4;bottom:2.2vh;left:3vw;color:rgba(255,255,255,.32);font:10px var(--en);letter-spacing:.12em;direction:ltr}
+@media(max-width:760px){
+ nav{left:5vw;right:5vw;top:2.5vh;height:5vh}.nav-center,.signin,.lang{display:none}.brand{min-width:0}.pill{padding:9px 15px;font-size:11px}
+ .wordmark{top:13vh;font-size:36vw;letter-spacing:-.06em}
+ .tagline{top:27vh;width:90%;text-align:center;white-space:normal;font-size:11px}
+ .categories{top:34vh;width:84%;white-space:normal;flex-wrap:wrap;gap:10px 17px;font-size:10px}
+ .signature{bottom:1.8vh;right:5vw;font-size:9px}.corner-note{bottom:1.8vh;left:5vw;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#" aria-label="Folio home">
+    <span class="mark"></span><span class="brand-copy"><span class="brand-name">Folio</span><span class="brand-sub">INDEPENDENT BOOKSHOP</span></span>
+  </a>
+  <div class="nav-center">
+    <a href="#books" data-fa="کتاب‌ها⌄" data-en="Books⌄">کتاب‌ها⌄</a>
+    <a href="#authors" data-fa="نویسندگان" data-en="Authors">نویسندگان</a>
+    <a href="#journal" data-fa="مجله" data-en="Journal">مجله</a>
+    <a href="#more" data-fa="بیشتر⌄" data-en="More⌄">بیشتر⌄</a>
+  </div>
+  <div class="nav-right">
+    <button class="lang" id="langToggle" type="button">EN</button>
+    <a class="signin" href="#signin" data-fa="ورود" data-en="Sign in">ورود</a>
+    <a class="pill" href="#discover" data-fa="شروع مطالعه" data-en="Start reading">شروع مطالعه</a>
+  </div>
+</nav>
+
+<div class="wordmark" id="wordmark">Folio</div>
+<div class="tagline" id="tagline" data-fa="جایی برای کتاب‌هایی که در ذهن می‌مانند" data-en="A home for stories that stay with you">جایی برای کتاب‌هایی که در ذهن می‌مانند</div>
+<div class="categories" id="categories">
+ <a href="#" data-fa="تازه‌ها" data-en="New arrivals">تازه‌ها</a><a href="#" data-fa="پرفروش‌ها" data-en="Bestsellers">پرفروش‌ها</a><a href="#" data-fa="ادبیات" data-en="Literature">ادبیات</a><a href="#" data-fa="روان‌شناسی" data-en="Psychology">روان‌شناسی</a><a href="#" data-fa="کلاسیک" data-en="Classics">کلاسیک</a><a href="#" data-fa="شعر" data-en="Poetry">شعر</a><a href="#" data-fa="کودک و نوجوان" data-en="Young readers">کودک و نوجوان</a>
+</div>
+<div class="corner-note">CURATED STORIES · EST. 2026</div>
+<div class="signature">MADE WITH <span>♥</span> BY AMIRALI AZIZI</div>
+<div id="stage" aria-hidden="true"></div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+await document.fonts.ready;
+
+const books = [
+ ["خون دلی که لعل شد","A Heart Turned to Ruby","خاطرات","Memoir","#8d2526"],
+ ["اثیر","Aseer","رمان معاصر","Contemporary","#d7b27a"],
+ ["در آغوش نیل","In the Arms of the Nile","اندیشه","Ideas","#164e62"],
+ ["صد سال تنهایی","One Hundred Years of Solitude","رمان کلاسیک","Classic fiction","#b78b43"],
+ ["سووشون","Savushun","ادبیات ایران","Iranian literature","#3b5d45"],
+ ["کیمیاگر","The Alchemist","داستان","Fiction","#c58a35"],
+ ["چشم‌هایش","Her Eyes","رمان ایرانی","Iranian novel","#5b2634"],
+ ["شازده کوچولو","The Little Prince","داستان","Story","#263c6c"],
+ ["انسان در جست‌وجوی معنا","Man's Search for Meaning","روان‌شناسی","Psychology","#7e8876"],
+ ["کتابخانه نیمه‌شب","The Midnight Library","رمان","Novel","#233e66"],
+ ["طاعون","The Plague","کلاسیک","Classic","#a13c2d"],
+ ["یادداشت‌های زیرزمینی","Notes from Underground","فلسفه","Philosophy","#4d4844"],
+ ["یک عاشقانه آرام","A Quiet Love Story","عاشقانه","Romance","#9e6d5e"],
+ ["چهل نامه به همسرم","Forty Letters to My Wife","نثر فارسی","Persian prose","#d1bda0"],
+ ["سال بلوا","The Year of Turmoil","ادبیات ایران","Iranian literature","#7c3339"],
+ ["1984","Nineteen Eighty-Four","پادآرمان‌شهری","Dystopian","#24252a"],
+ ["روزها در کتاب‌فروشی موریساکی","Days at the Morisaki Bookshop","داستان","Fiction","#8a9b81"],
+ ["خدمتکار","The Housemaid","معمایی","Thriller","#333b43"],
+ ["کمدی الهی","The Divine Comedy","کلاسیک","Classic","#8d4c36"],
+ ["خونابه میناب","The Blood of Minab","داستان","Story","#b95d36"],
+ ["راه رشد","The Path of Growth","تربیت","Education","#547c72"],
+ ["روایت آقا","A Father's Story","خاطرات","Memoir","#51433c"],
+ ["تشیع؛ وارث حقیقت","The Heir of Truth","تاریخ","History","#34465d"],
+ ["هندسه نبرد","The Geometry of Conflict","پژوهش","Research","#8c392d"],
+ ["تولستوی و مبل بنفش","Tolstoy and the Purple Chair","کتاب‌خوانی","Reading","#77618b"],
+ ["راز خدمتکار","The Housemaid's Secret","معمایی","Thriller","#364a55"],
+ ["بخش D","Section D","داستان","Fiction","#b08a5b"],
+ ["موشی به نام میکا","A Mouse Called Mika","داستان","Story","#7b9b8d"],
+ ["در قفل شده","The Locked Door","تعلیق","Suspense","#343d52"],
+ ["شب با آتش به پایان می‌رسد","The Night Ends in Fire","فانتزی","Fantasy","#713b31"],
+ ["تختخوابت را مرتب کن","Make Your Bed","توسعه فردی","Self-help","#3c5968"],
+ ["بادیگارد","The Bodyguard","رمان","Novel","#88714f"]
+];
+const palette = ["#d6b98d","#b9c3b3","#d58d75","#8ca7b5","#c9b6cf","#d5c16e","#a8a08e"];
+const scene = new THREE.Scene();
+scene.background = null;
+const camera = new THREE.PerspectiveCamera(innerWidth<innerHeight?40:19.5,innerWidth/innerHeight,.1,100);
+camera.position.set(3.6,2.15,7.4); camera.lookAt(-1.4,.05,-.6);
+const renderer = new THREE.WebGLRenderer({alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+renderer.setClearColor(0x000000,0);
+document.querySelector('#stage').appendChild(renderer.domElement);
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+scene.environmentIntensity=.55;
+const key=new THREE.DirectionalLight(0xfff3e4,2.4);key.position.set(-4,6,6);scene.add(key);
+const rim=new THREE.DirectionalLight(0xbfd2ff,1.1);rim.position.set(6,3,-4);scene.add(rim);
+scene.add(new THREE.AmbientLight(0xffffff,.12));
+
+function makeCover(book,index){
+ const c=document.createElement('canvas');c.width=512;c.height=768;
+ const g=c.getContext('2d');
+ const base=palette[index%palette.length], dark=book[4];
+ g.fillStyle=dark;g.fillRect(0,0,512,768);
+ const seed=index+3;
+ for(let k=0;k<5;k++){
+   g.globalAlpha=.13+.045*k;g.fillStyle=base;
+   g.beginPath();g.ellipse(80+(seed*73+k*91)%420,110+(seed*37+k*127)%560,55+k*23,100+k*17,(seed+k)*.31,0,Math.PI*2);g.fill();
+ }
+ g.globalAlpha=1;
+ if(index%4===0){
+   g.strokeStyle=base;g.lineWidth=3;
+   for(let r=65;r<260;r+=25){g.beginPath();g.arc(256,330,r,0,Math.PI*2);g.stroke()}
+ }else if(index%4===1){
+   g.fillStyle=base;g.beginPath();g.moveTo(0,500);g.bezierCurveTo(130,350,280,700,512,410);g.lineTo(512,768);g.lineTo(0,768);g.fill();
+ }else if(index%4===2){
+   g.fillStyle=base;g.beginPath();g.arc(350,260,135,0,Math.PI*2);g.fill();
+   g.fillStyle=dark;g.fillRect(320,100,60,330);
+ }else{
+   g.strokeStyle=base;g.lineWidth=10;
+   for(let x=55;x<480;x+=52){g.beginPath();g.moveTo(x,100);g.lineTo(x-((seed*13)%60),650);g.stroke()}
+ }
+ g.globalAlpha=.08;g.fillStyle="#fff";
+ for(let n=0;n<1100;n++){g.fillRect((n*73+seed*19)%512,(n*137+seed*31)%768,1,1)}
+ g.globalAlpha=1;
+ g.fillStyle="#f5efe4";g.textAlign="center";
+ g.font="500 20px Vazirmatn, sans-serif";g.fillText("F O L I O",256,62);
+ g.font="600 38px Vazirmatn, sans-serif";
+ const title=book[0];let words=title.split(" "),lines=[],line="";
+ for(const w of words){if((line+" "+w).trim().length>17){lines.push(line);line=w}else line=(line+" "+w).trim()}
+ if(line)lines.push(line);
+ lines.slice(0,3).forEach((t,i)=>g.fillText(t,256,545+i*55));
+ g.font="400 18px Vazirmatn, sans-serif";g.globalAlpha=.82;g.fillText(book[2],256,710);
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();return tex;
+}
+function pageTexture(vertical=false){
+ const c=document.createElement('canvas');c.width=256;c.height=256;const g=c.getContext('2d');
+ g.fillStyle="#efe7d6";g.fillRect(0,0,256,256);g.strokeStyle="rgba(100,72,42,.12)";g.lineWidth=1;
+ for(let i=0;i<256;i+=2){g.beginPath();if(vertical){g.moveTo(i,0);g.lineTo(i,256)}else{g.moveTo(0,i);g.lineTo(256,i)}g.stroke()}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+const pagesH=pageTexture(false),pagesV=pageTexture(true);
+const geo=new THREE.BoxGeometry(1,1.5,.2);
+const bookMeshes=[];
+books.forEach((b,i)=>{
+ const group=new THREE.Group();group.position.set(1.55+i*(-.5),-1.12,.9+i*(-.2));group.rotation.y=.32;scene.add(group);
+ const spine=new THREE.Color(b[4]).multiplyScalar(.62);
+ const mats=[
+  new THREE.MeshStandardMaterial({color:spine,roughness:.9}),
+  new THREE.MeshPhysicalMaterial({color:spine,roughness:.55,clearcoat:.3}),
+  new THREE.MeshStandardMaterial({map:pagesV,roughness:.9}),
+  new THREE.MeshStandardMaterial({map:pagesV,roughness:.9}),
+  new THREE.MeshPhysicalMaterial({map:makeCover(b,i),roughness:.42,clearcoat:.55,clearcoatRoughness:.35}),
+  new THREE.MeshPhysicalMaterial({color:spine,roughness:.6})
+ ];
+ const mesh=new THREE.Mesh(geo,mats);mesh.position.y=-3;group.add(mesh);
+ bookMeshes.push({group,mesh,y:-3,vy:0,z:0,vz:0,readyAt:.25+(32-i)*.035});
+});
+let pointer={x:innerWidth*.5,y:innerHeight*.55,inside:false,last:performance.now()};
+addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;pointer.inside=true;pointer.last=performance.now()});
+addEventListener('pointerleave',()=>pointer.inside=false);
+addEventListener('blur',()=>pointer.inside=false);
+addEventListener('focus',()=>pointer.last=performance.now());
+const clock=new THREE.Clock();let elapsed=0;
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.05);elapsed+=dt;
+ const idle=(performance.now()-pointer.last)>4000||matchMedia('(pointer: coarse)').matches;
+ let cursor={x:pointer.x,y:pointer.y};
+ if(idle){
+   const u=(Math.sin(elapsed*.45)+1)/2;
+   const a=bookMeshes[29].mesh.getWorldPosition(new THREE.Vector3()).project(camera);
+   const b=bookMeshes[1].mesh.getWorldPosition(new THREE.Vector3()).project(camera);
+   cursor.x=((a.x+(b.x-a.x)*u)*.5+.5)*innerWidth;
+   cursor.y=(-(a.y+(b.y-a.y)*u)*.5+.5)*innerHeight;
+   pointer.inside=true;
+ }
+ const s=Math.max(innerWidth,innerHeight)*.085;
+ for(let i=0;i<bookMeshes.length;i++){
+   const o=bookMeshes[i],p=o.mesh.position.clone();p.y=.1;
+   const wp=o.mesh.localToWorld(p);wp.project(camera);
+   const sx=(wp.x*.5+.5)*innerWidth,sy=(-wp.y*.5+.5)*innerHeight;
+   const dx=sx-cursor.x,dy=(sy-cursor.y)*.55;
+   const influence=pointer.inside?Math.exp(-(dx*dx+dy*dy)/(s*s)):0;
+   const targetY=elapsed<o.readyAt?-3:.78*influence;
+   const targetZ=elapsed<o.readyAt?0:.78*influence*.35;
+   const h=dt/4;
+   for(let step=0;step<4;step++){
+     o.vy+=((targetY-o.y)*70-o.vy*12.5)*h;o.y+=o.vy*h;
+     o.vz+=((targetZ-o.z)*70-o.vz*12.5)*h;o.z+=o.vz*h;
+   }
+   o.mesh.position.y=o.y;o.mesh.position.z=o.z;
+   o.mesh.rotation.x=-o.vy*.012;
+ }
+ renderer.render(scene,camera);
+}
+animate();
+
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<innerHeight?40:19.5;camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+});
+const word=document.querySelector('#wordmark'),tag=document.querySelector('#tagline'),cats=document.querySelector('#categories'),nav=document.querySelector('nav');
+word.animate([{opacity:0,transform:'translate(-50%,4vh)',filter:'blur(14px)'},{opacity:1,transform:'translate(-50%,0)',filter:'blur(0px)'}],{duration:1400,delay:150,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+tag.animate([{opacity:0,transform:'translate(-50%,1.5vh)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:900,delay:550,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+nav.animate([{opacity:0,transform:'translateY(-1.2vh)'},{opacity:1,transform:'translateY(0)'}],{duration:900,delay:700,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+cats.animate([{opacity:0,transform:'translate(-50%,1.2vh)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:900,delay:850,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+let english=false;
+document.querySelector('#langToggle').addEventListener('click',()=>{
+ english=!english;document.documentElement.lang=english?'en':'fa';document.documentElement.dir=english?'ltr':'rtl';
+ document.querySelector('#langToggle').textContent=english?'FA':'EN';
+ document.querySelectorAll('[data-fa][data-en]').forEach(el=>el.textContent=english?el.dataset.en:el.dataset.fa);
+ document.querySelector('.brand-sub').textContent=english?'INDEPENDENT BOOKSHOP':'INDEPENDENT BOOKSHOP';
+ document.querySelector('#tagline').style.fontFamily=english?'Inter, sans-serif':'Vazirmatn, sans-serif';
+ document.querySelector('#categories').style.fontFamily=english?'Inter, sans-serif':'Vazirmatn, sans-serif';
+});
+</script>
+</body>
+</html>
