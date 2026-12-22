@@ -1,25 +1,42 @@
 const heartsContainer=document.getElementById("hearts");
 function nextScreen(number){document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));document.getElementById("screen"+number).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
 const runBtn=document.getElementById("runBtn");
-function moveRunButton(){
-  const buttonRect=runBtn.getBoundingClientRect();
-  const area=document.querySelector("#screen2 .button-group").getBoundingClientRect();
-  const maxX=Math.max(35,(area.width-buttonRect.width)/2-10);
-  const x=(Math.random()>.5?1:-1)*Math.min(maxX,55+Math.random()*35);
-  const y=(Math.random()>.5?1:-1)*(22+Math.random()*25);
+let touchDodgeActive=false;
+function moveRunButton(event){
+  const group=document.querySelector("#screen2 .button-group");
+  if(event && event.type==="touchstart"){
+    touchDodgeActive=true;
+    const maxLeft=Math.max(0,group.clientWidth-runBtn.offsetWidth-8);
+    const maxTop=Math.max(85,group.clientHeight-runBtn.offsetHeight-8);
+    runBtn.style.position="absolute";
+    runBtn.style.left=Math.round(4+Math.random()*Math.max(0,maxLeft-8))+"px";
+    runBtn.style.top=Math.round(78+Math.random()*Math.max(0,maxTop-78))+"px";
+    runBtn.style.transform="rotate("+(Math.random()*18-9)+"deg) scale(.96)";
+    runBtn.classList.add("giggle");
+    return;
+  }
+  const maxX=Math.max(25,(group.clientWidth-runBtn.offsetWidth)/2-8);
+  const x=(Math.random()>.5?1:-1)*Math.min(maxX,45+Math.random()*30);
+  const y=(Math.random()>.5?1:-1)*(20+Math.random()*25);
   runBtn.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
   runBtn.classList.add("giggle");
 }
 runBtn.addEventListener("pointerenter",event=>{
-  if(event.pointerType==="mouse") moveRunButton();
+  if(event.pointerType==="mouse") moveRunButton(event);
 });
+runBtn.addEventListener("touchstart",event=>{
+  event.preventDefault();
+  moveRunButton(event);
+},{passive:false});
 runBtn.addEventListener("click",event=>{
   event.preventDefault();
-  moveRunButton();
+  if(touchDodgeActive){touchDodgeActive=false;return;}
+  moveRunButton(event);
   runBtn.textContent="ههه! نگرفتی منو 😂";
   window.setTimeout(()=>{
     runBtn.textContent="نمی‌دونم 😂";
     runBtn.classList.remove("giggle");
+    runBtn.style.transform="";
   },900);
 });
 function startSurprise(){nextScreen(7);let number=3;const countdown=document.getElementById("countdown");const timer=setInterval(()=>{number--;if(number>0){countdown.textContent=number;}else{clearInterval(timer);countdown.textContent="💗";setTimeout(()=>{nextScreen(8);makeHearts(20);},1000);}},1000);}
