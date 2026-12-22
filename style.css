@@ -50,3 +50,13 @@ h1{font-size:clamp(24px,6vw,29px);font-weight:900;color:#4b4032;margin-bottom:13
 @media(max-width:600px){body{padding:12px}.app{max-width:455px;min-height:calc(100svh - 24px)}.screen{min-height:calc(100svh - 24px);padding:31px 22px 27px;border-radius:29px}.screen:before{inset:8px;border-radius:22px}.top-label{margin-bottom:24px}.bear{font-size:88px}.description{font-size:13px;max-width:285px}.main-btn,.soft-btn{min-height:54px}.footer{margin-top:25px}}
 @media(max-width:380px){body{padding:8px}.screen{min-height:calc(100svh - 16px);padding:26px 17px 23px}.screen:after{top:18px;left:18px}.top-label{font-size:9px}.bear{font-size:80px}h1{font-size:24px}.description{font-size:12px}.envelope{transform:scale(.94);margin:18px auto 25px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.note-grid{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:2px 0 14px}
+.note-tile{min-width:0;min-height:120px;padding:13px 5px 10px;border:1px solid #ecdfc3;border-radius:17px;background:linear-gradient(155deg,#fff8e6,#f3f7eb);color:#554b3b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.note-tile:hover{transform:translateY(-3px);border-color:#d6bd80}
+.note-tile span{font-size:25px}.note-tile strong{font-size:11px;line-height:1.6}.note-tile small{font-size:9px;color:#a38b62}
+.note-tile.opened{background:#edf5e9;border-color:#a9cbb0;box-shadow:inset 0 0 0 1px #d4e7d5}
+.note-reveal{display:none;width:100%;padding:14px 15px;margin:0 0 9px;border-radius:15px;background:#fff9e9;border:1px solid #eee1c5;color:#6d604d;font-size:12px;line-height:2;text-align:right;animation:appear .35s ease}
+.note-reveal.show{display:block}
+.note-counter{font-size:10px;color:#9d8c6e;margin:3px 0 16px}
+#notes-next:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.15);box-shadow:0 5px 0 #b95e43;transform:none}
+@media(max-width:380px){.note-grid{gap:6px}.note-tile{min-height:110px}.note-tile strong{font-size:10px}}
