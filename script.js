@@ -1,35 +1,31 @@
 const heartsContainer=document.getElementById("hearts");
 function nextScreen(number){document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));document.getElementById("screen"+number).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
 const runBtn=document.getElementById("runBtn");
-function escapeButton(event){
+function moveRunButton(){
+  const buttonRect=runBtn.getBoundingClientRect();
+  const area=document.querySelector("#screen2 .button-group").getBoundingClientRect();
+  const maxX=Math.max(0,(area.width-buttonRect.width)/2-8);
+  const maxY=42;
+  const x=(Math.random()>.5?1:-1)*Math.min(maxX,48+Math.random()*24);
+  const y=(Math.random()>.5?1:-1)*(24+Math.random()*maxY/2);
+  runBtn.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  runBtn.classList.add("giggle");
+}
+runBtn.addEventListener("pointerenter",event=>{
+  if(event.pointerType==="mouse") moveRunButton();
+});
+runBtn.addEventListener("pointerdown",event=>{
   if(event.pointerType==="touch"){
     event.preventDefault();
-    const bounds=runBtn.getBoundingClientRect();
-    const screen=document.getElementById("screen2").getBoundingClientRect();
-    const leftRoom=bounds.left-screen.left-18;
-    const rightRoom=screen.right-bounds.right-18;
-    let x;
-    if(leftRoom>45 && rightRoom>45) x=(Math.random()>.5?1:-1)*Math.min(65,Math.max(leftRoom,rightRoom));
-    else if(rightRoom>leftRoom && rightRoom>20) x=Math.min(55,rightRoom);
-    else if(leftRoom>20) x=-Math.min(55,leftRoom);
-    else x=0;
-    const y=(Math.random()>.5?1:-1)*34;
-    runBtn.style.transform=`translate(${Math.round(x)}px,${y}px)`;
-    runBtn.classList.add("giggle");
-    return;
+    moveRunButton();
   }
-  if(event.pointerType!=="mouse") return;
-  const x=Math.round(Math.random()*110-55);
-  const y=Math.round(Math.random()*46-23);
-  runBtn.style.transform=`translate(${x}px,${y}px)`;
-}
-runBtn.addEventListener("pointerenter",escapeButton);
-runBtn.addEventListener("pointerdown",event=>{
-  if(event.pointerType==="touch") escapeButton(event);
 });
-runBtn.addEventListener("click",(event)=>{
+runBtn.addEventListener("touchstart",event=>{
   event.preventDefault();
-  if(event.pointerType==="touch") return;
+  moveRunButton();
+},{passive:false});
+runBtn.addEventListener("click",event=>{
+  event.preventDefault();
   runBtn.textContent="ههه! نگرفتی منو 😂";
   runBtn.classList.add("giggle");
   window.setTimeout(()=>{
