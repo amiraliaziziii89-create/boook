@@ -18,12 +18,12 @@ runBtn.addEventListener("click",(event)=>{
     runBtn.style.transform="";
   },1100);
 });
-function startSurprise(){nextScreen(5);let number=3;const countdown=document.getElementById("countdown");const timer=setInterval(()=>{number--;if(number>0){countdown.textContent=number;}else{clearInterval(timer);countdown.textContent="💗";setTimeout(()=>{nextScreen(6);makeHearts(20);},1000);}},1000);}
+function startSurprise(){nextScreen(7);let number=3;const countdown=document.getElementById("countdown");const timer=setInterval(()=>{number--;if(number>0){countdown.textContent=number;}else{clearInterval(timer);countdown.textContent="💗";setTimeout(()=>{nextScreen(6);makeHearts(20);},1000);}},1000);}
 let letterOpened=false;
 function openLetter(){if(letterOpened)return;letterOpened=true;const envelope=document.getElementById("envelope");const content=document.getElementById("letterContent");const hint=document.getElementById("letterHint");envelope.classList.add("open");hint.textContent="یه نامه مخصوص خودته... 💗";setTimeout(()=>{content.classList.add("show");hint.textContent="امیدوارم لبخند زده باشی 🥺";makeHearts(15);},1200);}
-function finalSurprise(){nextScreen(7);makeHearts(60);}
+function finalSurprise(){nextScreen(9);makeHearts(60);}
 function makeHearts(amount=15){const symbols=["💗","💕","❤️","💖","🎀","✨"];for(let i=0;i<amount;i++){setTimeout(()=>{const heart=document.createElement("span");heart.className="heart";heart.textContent=symbols[Math.floor(Math.random()*symbols.length)];heart.style.left=Math.random()*100+"vw";heart.style.fontSize=(15+Math.random()*20)+"px";heart.style.animationDuration=(3+Math.random()*3)+"s";heartsContainer.appendChild(heart);setTimeout(()=>heart.remove(),6500);},i*60);}}
-function celebrate(){makeHearts(100);const button=document.querySelector("#screen6 .main-btn");button.textContent="بوس‌ها ارسال شدن! 😚💋";button.style.background="linear-gradient(135deg,#ff80b5,#e34d91)";}
+function celebrate(){makeHearts(100);const button=document.querySelector("#screen9 .main-btn");button.textContent="بوس‌ها ارسال شدن! 😚💋";button.style.background="linear-gradient(135deg,#ff80b5,#e34d91)";}
 setInterval(()=>{if(Math.random()>.4)makeHearts(1);},1800);
 const openedNotes = new Set();
 const noteCounter = document.getElementById("note-counter");
@@ -39,7 +39,37 @@ document.querySelectorAll(".note-tile").forEach(tile=>{
     if(openedNotes.size===3){
       notesNext.disabled=false;
       notesNext.textContent="حالا بریم سراغ سورپرایز بعدی ←";
-      notesNext.onclick=startSurprise;
+      notesNext.onclick=()=>nextScreen(5);
     }
   });
 });
+
+const comfortMessages={
+  rest:"یه نوشیدنی خوشمزه، یه جای راحت و چند دقیقه بی‌خیالی... از طرف امیر، امیدوارم همین الان یه ذره سبک‌تر بشی. لازم نیست عجله کنی. ♡",
+  smile:"اینم یه یادآوری کوچولو: لبخندت قشنگه، ولی حتی وقتی نمی‌خندی هم برای من عزیزی. امیر حواسش بهته. 🌷",
+  hug:"یه بغل محکم از دور برای تو، رها. کاش می‌شد همین الان کنارت بودم؛ فعلاً این پیام رو به‌جاش قبول کن. 🩵"
+};
+document.querySelectorAll(".comfort-choice").forEach(choice=>{
+  choice.addEventListener("click",()=>{
+    document.querySelectorAll(".comfort-choice").forEach(item=>item.classList.remove("chosen"));
+    choice.classList.add("chosen");
+    document.getElementById("comfort-message").textContent=comfortMessages[choice.dataset.comfort];
+    document.getElementById("comfort-next").disabled=false;
+  });
+});
+document.getElementById("comfort-next").addEventListener("click",()=>nextScreen(6));
+let promisesChecked=0;
+document.querySelectorAll(".promise-card").forEach(card=>{
+  card.addEventListener("click",()=>{
+    if(card.classList.contains("checked"))return;
+    card.classList.add("checked");
+    promisesChecked++;
+    document.getElementById("promise-hint").textContent=`${["۰","۱","۲","۳"][promisesChecked]} تا از ۳ قول رو خوندی ♡`;
+    if(promisesChecked===3){
+      const button=document.getElementById("promise-next");
+      button.disabled=false;
+      button.textContent="نامه‌ت منتظرته رها ←";
+    }
+  });
+});
+document.getElementById("promise-next").addEventListener("click",()=>nextScreen(7));
