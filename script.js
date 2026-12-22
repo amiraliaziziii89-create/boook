@@ -1,9 +1,23 @@
 const heartsContainer=document.getElementById("hearts");
 function nextScreen(number){document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));document.getElementById("screen"+number).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
 const runBtn=document.getElementById("runBtn");
-function escapeButton(){runBtn.textContent="نمی‌تونی منو بگیری 😂";runBtn.style.transform=`translate(${Math.random()*100-50}px,${Math.random()*60-30}px)`;}
+function escapeButton(event){
+  if(event.pointerType!=="mouse") return;
+  const x=Math.round(Math.random()*90-45);
+  const y=Math.round(Math.random()*34-17);
+  runBtn.style.transform=`translate(${x}px,${y}px)`;
+}
 runBtn.addEventListener("pointerenter",escapeButton);
-runBtn.addEventListener("click",()=>nextScreen(3));
+runBtn.addEventListener("click",(event)=>{
+  event.preventDefault();
+  runBtn.textContent="ههه! نگرفتی منو 😂";
+  runBtn.classList.add("giggle");
+  window.setTimeout(()=>{
+    runBtn.textContent="نمی‌دونم 😂";
+    runBtn.classList.remove("giggle");
+    runBtn.style.transform="";
+  },1100);
+});
 function startSurprise(){nextScreen(4);let number=3;const countdown=document.getElementById("countdown");const timer=setInterval(()=>{number--;if(number>0){countdown.textContent=number;}else{clearInterval(timer);countdown.textContent="💗";setTimeout(()=>{nextScreen(5);makeHearts(20);},1000);}},1000);}
 let letterOpened=false;
 function openLetter(){if(letterOpened)return;letterOpened=true;const envelope=document.getElementById("envelope");const content=document.getElementById("letterContent");const hint=document.getElementById("letterHint");envelope.classList.add("open");hint.textContent="یه نامه مخصوص خودته... 💗";setTimeout(()=>{content.classList.add("show");hint.textContent="امیدوارم لبخند زده باشی 🥺";makeHearts(15);},1200);}
