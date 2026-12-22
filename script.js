@@ -96,9 +96,9 @@ document.querySelectorAll(".promise-card").forEach(card=>{
 });
 document.getElementById("promise-next").addEventListener("click",startSurprise);
 
-function sendKisses(){
+function sendKisses(amount=42){
   const symbols=["💋","😘","😚","💗","💕","💞"];
-  for(let i=0;i<42;i++){
+  for(let i=0;i<amount;i++){
     setTimeout(()=>{
       const kiss=document.createElement("span");
       kiss.className="flying-kiss";
@@ -111,4 +111,10 @@ function sendKisses(){
       setTimeout(()=>kiss.remove(),5200);
     },i*55);
   }
+}
+
+function chooseRaha(){
+  const note=document.getElementById("who-footnote");
+  note.textContent="معلومه که همه‌شون خودِ رهان! حالا اینم بوسای امیرررر 💋💗";
+  sendKisses(85);
 }
