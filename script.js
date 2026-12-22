@@ -74,3 +74,20 @@ document.querySelectorAll(".promise-card").forEach(card=>{
   });
 });
 document.getElementById("promise-next").addEventListener("click",startSurprise);
+
+function sendKisses(){
+  const symbols=["💋","😘","😚","💗","💕","💞"];
+  for(let i=0;i<42;i++){
+    setTimeout(()=>{
+      const kiss=document.createElement("span");
+      kiss.className="flying-kiss";
+      kiss.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      kiss.style.left=(4+Math.random()*92)+"vw";
+      kiss.style.setProperty("--drift",(Math.random()*100-50)+"px");
+      kiss.style.fontSize=(22+Math.random()*22)+"px";
+      kiss.style.animationDuration=(2.8+Math.random()*2)+"s";
+      document.body.appendChild(kiss);
+      setTimeout(()=>kiss.remove(),5200);
+    },i*55);
+  }
+}
