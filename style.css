@@ -253,3 +253,10 @@ body{background:radial-gradient(circle at 12% 10%,#c6e7fa 0,transparent 32%),rad
 /* Keep the mobile dodge animation visible and prevent old transform overrides. */
 #screen2 #runBtn{width:auto!important;max-width:190px!important;min-width:150px;touch-action:manipulation!important;position:relative;z-index:8;transform-origin:center;transition:transform .22s ease!important}
 #screen2 .button-group{overflow:visible!important;padding:12px 0 46px}
+
+/* Final mobile touch-dodge layout: the button moves within its own area. */
+@media (hover:none) and (pointer:coarse){
+ #screen2 .button-group{position:relative!important;display:block!important;min-height:245px!important;height:245px!important;overflow:visible!important;padding:0!important}
+ #screen2 .button-group>.main-btn{position:relative;display:block;margin:0 auto}
+ #screen2 #runBtn{position:relative;display:block;margin:14px auto 0;width:min(190px,58vw)!important;min-width:150px;max-width:190px!important;z-index:12;touch-action:none!important;transition:left .2s ease,top .2s ease,transform .2s ease!important}
+}
