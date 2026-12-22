@@ -21,9 +21,10 @@ runBtn.addEventListener("click",(event)=>{
 function startSurprise(){nextScreen(7);let number=3;const countdown=document.getElementById("countdown");const timer=setInterval(()=>{number--;if(number>0){countdown.textContent=number;}else{clearInterval(timer);countdown.textContent="💗";setTimeout(()=>{nextScreen(8);makeHearts(20);},1000);}},1000);}
 let letterOpened=false;
 function openLetter(){if(letterOpened)return;letterOpened=true;const envelope=document.getElementById("envelope");const content=document.getElementById("letterContent");const hint=document.getElementById("letterHint");envelope.classList.add("open");hint.textContent="یه نامه مخصوص خودته... 💗";setTimeout(()=>{content.classList.add("show");hint.textContent="امیدوارم لبخند زده باشی 🥺";makeHearts(15);},1200);}
-function finalSurprise(){nextScreen(10);makeHearts(60);}
+function finalSurprise(){nextScreen(9);makeHearts(35);}
+function showAmirMessage(){nextScreen(10);makeHearts(60);}
 function makeHearts(amount=15){const symbols=["💗","💕","❤️","💖","🎀","✨"];for(let i=0;i<amount;i++){setTimeout(()=>{const heart=document.createElement("span");heart.className="heart";heart.textContent=symbols[Math.floor(Math.random()*symbols.length)];heart.style.left=Math.random()*100+"vw";heart.style.fontSize=(15+Math.random()*20)+"px";heart.style.animationDuration=(3+Math.random()*3)+"s";heartsContainer.appendChild(heart);setTimeout(()=>heart.remove(),6500);},i*60);}}
-function celebrate(){makeHearts(100);const button=document.querySelector("#screen10 .main-btn");button.textContent="بوس‌ها ارسال شدن! 😚💋";button.style.background="linear-gradient(135deg,#ff80b5,#e34d91)";}
+function celebrate(){makeHearts(100);}
 setInterval(()=>{if(Math.random()>.4)makeHearts(1);},1800);
 const openedNotes = new Set();
 const noteCounter = document.getElementById("note-counter");
