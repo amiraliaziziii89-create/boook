@@ -271,3 +271,64 @@ body{background:radial-gradient(circle at 12% 10%,#c6e7fa 0,transparent 32%),rad
 .who-footnote{font-size:12px;line-height:2;color:#64839a;background:#eff8ff;border:1px dashed #b8dff4;border-radius:15px;padding:12px;width:100%}
 .last-question-btn{display:block;margin:10px auto 0;max-width:285px;font-size:12px}
 @media(max-width:600px){#screen11{min-height:calc(100svh - 24px);padding:28px 18px 28px}#screen11 .bear{font-size:76px;margin-bottom:8px}.who-choice{min-height:53px;font-size:12px}}
+
+/* Premium rounded answer cards for the last Raha question */
+#screen11 .who-options{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  width:100%!important;
+  margin:22px 0 18px!important;
+}
+#screen11 .who-options .who-choice{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-height:62px!important;
+  height:auto!important;
+  box-sizing:border-box!important;
+  padding:13px 18px!important;
+  border:1.5px solid #a9d9f1!important;
+  border-radius:20px!important;
+  background:linear-gradient(110deg,#e4f5ff 0%,#f8fcff 52%,#eaf6ff 100%)!important;
+  color:#176f9e!important;
+  font-family:inherit!important;
+  font-size:clamp(13px,3.5vw,16px)!important;
+  font-weight:800!important;
+  line-height:1.8!important;
+  text-align:center!important;
+  white-space:normal!important;
+  box-shadow:0 5px 0 #b7dced,0 9px 18px rgba(29,133,184,.09)!important;
+  cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent!important;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease!important;
+}
+#screen11 .who-options .who-choice:nth-child(2n){
+  background:linear-gradient(110deg,#dff2ff 0%,#f4faff 100%)!important;
+}
+#screen11 .who-options .who-choice:hover{
+  transform:translateY(-2px)!important;
+  background:linear-gradient(110deg,#ccecff,#f4fbff)!important;
+  box-shadow:0 7px 0 #a9d2e9,0 12px 22px rgba(29,133,184,.13)!important;
+}
+#screen11 .who-options .who-choice:active{
+  transform:translateY(3px) scale(.985)!important;
+  box-shadow:0 2px 0 #a9d2e9!important;
+}
+#screen11 .who-footnote{
+  margin-top:8px!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  border-radius:18px!important;
+  background:linear-gradient(120deg,#e5f5ff,#f8fcff)!important;
+  border:1px dashed #9ed1ed!important;
+  color:#267da8!important;
+}
+@media(max-width:600px){
+ #screen11 .who-options{gap:11px!important;margin:20px 0 16px!important}
+ #screen11 .who-options .who-choice{min-height:58px!important;padding:12px 14px!important}
+}
