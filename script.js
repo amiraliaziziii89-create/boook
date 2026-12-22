@@ -18,7 +18,7 @@ runBtn.addEventListener("click",(event)=>{
     runBtn.style.transform="";
   },1100);
 });
-function startSurprise(){nextScreen(8);let number=3;const countdown=document.getElementById("countdown");const timer=setInterval(()=>{number--;if(number>0){countdown.textContent=number;}else{clearInterval(timer);countdown.textContent="💗";setTimeout(()=>{nextScreen(9);makeHearts(20);},1000);}},1000);}
+function startSurprise(){nextScreen(7);let number=3;const countdown=document.getElementById("countdown");const timer=setInterval(()=>{number--;if(number>0){countdown.textContent=number;}else{clearInterval(timer);countdown.textContent="💗";setTimeout(()=>{nextScreen(8);makeHearts(20);},1000);}},1000);}
 let letterOpened=false;
 function openLetter(){if(letterOpened)return;letterOpened=true;const envelope=document.getElementById("envelope");const content=document.getElementById("letterContent");const hint=document.getElementById("letterHint");envelope.classList.add("open");hint.textContent="یه نامه مخصوص خودته... 💗";setTimeout(()=>{content.classList.add("show");hint.textContent="امیدوارم لبخند زده باشی 🥺";makeHearts(15);},1200);}
 function finalSurprise(){nextScreen(10);makeHearts(60);}
@@ -72,4 +72,4 @@ document.querySelectorAll(".promise-card").forEach(card=>{
     }
   });
 });
-document.getElementById("promise-next").addEventListener("click",()=>nextScreen(8));
+document.getElementById("promise-next").addEventListener("click",()=>nextScreen(7));
