@@ -4,35 +4,23 @@ const runBtn=document.getElementById("runBtn");
 function moveRunButton(){
   const buttonRect=runBtn.getBoundingClientRect();
   const area=document.querySelector("#screen2 .button-group").getBoundingClientRect();
-  const maxX=Math.max(0,(area.width-buttonRect.width)/2-8);
-  const maxY=42;
-  const x=(Math.random()>.5?1:-1)*Math.min(maxX,48+Math.random()*24);
-  const y=(Math.random()>.5?1:-1)*(24+Math.random()*maxY/2);
+  const maxX=Math.max(35,(area.width-buttonRect.width)/2-10);
+  const x=(Math.random()>.5?1:-1)*Math.min(maxX,55+Math.random()*35);
+  const y=(Math.random()>.5?1:-1)*(22+Math.random()*25);
   runBtn.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;
   runBtn.classList.add("giggle");
 }
 runBtn.addEventListener("pointerenter",event=>{
   if(event.pointerType==="mouse") moveRunButton();
 });
-runBtn.addEventListener("pointerdown",event=>{
-  if(event.pointerType==="touch"){
-    event.preventDefault();
-    moveRunButton();
-  }
-});
-runBtn.addEventListener("touchstart",event=>{
-  event.preventDefault();
-  moveRunButton();
-},{passive:false});
 runBtn.addEventListener("click",event=>{
   event.preventDefault();
+  moveRunButton();
   runBtn.textContent="ههه! نگرفتی منو 😂";
-  runBtn.classList.add("giggle");
   window.setTimeout(()=>{
     runBtn.textContent="نمی‌دونم 😂";
     runBtn.classList.remove("giggle");
-    runBtn.style.transform="";
-  },1100);
+  },900);
 });
 function startSurprise(){nextScreen(7);let number=3;const countdown=document.getElementById("countdown");const timer=setInterval(()=>{number--;if(number>0){countdown.textContent=number;}else{clearInterval(timer);countdown.textContent="💗";setTimeout(()=>{nextScreen(8);makeHearts(20);},1000);}},1000);}
 let letterOpened=false;
