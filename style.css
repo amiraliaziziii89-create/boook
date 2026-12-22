@@ -249,3 +249,7 @@ body{background:radial-gradient(circle at 12% 10%,#c6e7fa 0,transparent 32%),rad
 #runBtn{touch-action:none!important;transform-origin:center center;will-change:transform;transition:transform .22s cubic-bezier(.2,.8,.2,1)!important;position:relative;z-index:5;}
 #screen2 .button-group{overflow:visible!important;}
 @media(max-width:600px){#screen2 .soft-btn{width:auto;max-width:190px;min-height:54px;}}
+
+/* Keep the mobile dodge animation visible and prevent old transform overrides. */
+#screen2 #runBtn{width:auto!important;max-width:190px!important;min-width:150px;touch-action:manipulation!important;position:relative;z-index:8;transform-origin:center;transition:transform .22s ease!important}
+#screen2 .button-group{overflow:visible!important;padding:12px 0 46px}
