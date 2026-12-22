@@ -220,3 +220,33 @@ h1{color:#183b55}
   #screen2 .main-btn,#screen2 .soft-btn{width:100%;max-width:285px;min-height:54px}
   #screen2 .soft-btn{transform:none!important}
 }
+
+/* Telegram-inspired blue refresh */
+:root{--ink:#203447;--muted:#617d91;--cream:#edf7fd;--paper:#ffffff;--butter:#cdeaff;--orange:#229ed9;--coral:#168ac4;--line:#cfe6f4;--shadow:0 24px 70px rgba(24,116,164,.16)}
+html{background:#dceef9}
+body{background:radial-gradient(circle at 12% 10%,#c6e7fa 0,transparent 32%),radial-gradient(circle at 88% 85%,#e8f4fb 0,transparent 34%),linear-gradient(145deg,#e5f3fb,#d6ebf8);color:var(--ink)}
+.screen{background:rgba(255,255,255,.94);border-color:#fff;box-shadow:0 24px 70px rgba(22,116,165,.17)}
+.screen:before{border-color:rgba(105,178,216,.22)}
+.screen:after{color:#4ba9d8}
+.top-label{color:#197eae;background:#e2f3fd;border-color:#bfe2f5}
+.cute-card,.final-card{background:linear-gradient(135deg,#e8f6ff,#f5fbff);border-color:#cce8f7}
+.main-btn{background:linear-gradient(135deg,#249ed6,#1687c0);box-shadow:0 7px 0 #116b9a,0 13px 24px #2699d044}
+.main-btn:hover{box-shadow:0 9px 0 #116b9a,0 16px 27px #2699d044}
+.soft-btn{background:#e5f5ff;color:#147eae;border-color:#b9e1f5;box-shadow:0 5px 0 #b8d9ec}
+.soft-btn.giggle{background:#d8efff;color:#116f9c;border-color:#9ed2ef;box-shadow:0 5px 0 #a9d2e8}
+.letter-content{background:linear-gradient(145deg,#f2faff,#fff);border-color:#cfe6f4}
+.letter-content h2,.english-message,.signature{color:#1687bd}
+.countdown{color:#168ac4;text-shadow:0 5px 20px #9ed6f3}
+.envelope-back{background:#269ed5}.envelope-front{background:#168ac4}.envelope-flap{background:#8ed0f1}
+.heart{color:#249ed6}
+.note-tile,.promise-card,.comfort-choice{border-color:#cde6f4;background:linear-gradient(155deg,#f0f9ff,#fff)}
+.note-tile.opened,.comfort-choice.chosen,.promise-card.checked{background:#e5f5ff;border-color:#72bfe6}
+.hug-note{background:linear-gradient(135deg,#e8f6ff,#f5fbff);border-color:#a8d7ef;color:#287fa7}
+#screen2 .button-group{min-height:132px;justify-content:center;gap:14px}
+#runBtn{touch-action:manipulation;will-change:transform;transition:transform .18s ease,background .2s,box-shadow .2s;position:relative;z-index:2}
+@media(max-width:600px){
+ body{padding:10px}
+ .screen{width:100%;max-width:455px}
+ #screen2 .button-group{min-height:150px;overflow:visible}
+ #runBtn{max-width:190px}
+}
