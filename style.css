@@ -94,3 +94,10 @@ body{background:radial-gradient(circle at 8% 12%,#d9edff 0,transparent 30%),radi
 .promise-hint{font-size:10px;color:#8292a3;margin:0 0 14px}
 #comfort-next:disabled,#promise-next:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.12);transform:none}
 @media(max-width:380px){.comfort-options{gap:5px}.comfort-choice{min-height:100px}.comfort-choice strong{font-size:9px}.promise-card{padding:11px 9px}}
+
+.hug-cloud{font-size:25px;letter-spacing:7px;margin:2px 0 5px;animation:cloudDrift 4s ease-in-out infinite}
+.hug-emoji{font-size:88px;margin:5px 0 12px;filter:drop-shadow(0 10px 12px #9dc9e755);animation:bearMove 2.8s ease-in-out infinite}
+.hug-message{font-size:14px;line-height:2.5;color:#627c96;margin-bottom:15px}
+.hug-stickers{font-size:24px;letter-spacing:5px;margin:3px 0 17px}
+.hug-note{width:100%;padding:17px 12px;margin:0 0 22px;border-radius:20px;border:1px dashed #e6b8ce;background:linear-gradient(135deg,#edf7ff,#fff0f6);font-size:14px;line-height:2.2;font-weight:800;color:#b56f92}
+@keyframes cloudDrift{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
