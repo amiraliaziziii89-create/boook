@@ -105,3 +105,8 @@ body{background:radial-gradient(circle at 8% 12%,#d9edff 0,transparent 30%),radi
 .flying-kiss{position:fixed;z-index:20;bottom:-45px;pointer-events:none;animation:kissFly linear forwards;filter:drop-shadow(0 3px 5px #d98eaa66)}
 @keyframes kissFly{0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.7);opacity:0}12%{opacity:1}100%{transform:translate3d(var(--drift),-110vh,0) rotate(24deg) scale(1.25);opacity:0}}
 .kiss-btn{margin-top:4px;max-width:100%;font-size:13px}
+
+/* Keep the final personal message and its button fully visible on short screens. */
+#screen10{overflow:visible;min-height:0;justify-content:flex-start;padding-top:30px;padding-bottom:34px;}
+#screen10 .kiss-btn{display:block;visibility:visible;opacity:1;margin:8px auto 0;position:relative;z-index:3;}
+@media(max-width:600px){#screen10{min-height:calc(100svh - 24px);}}
