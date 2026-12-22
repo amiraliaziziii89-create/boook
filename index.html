@@ -30,9 +30,25 @@
       <div class="top-label">WAIT A SECOND... 🎀</div><div class="bear">🐻💐</div>
       <h1>آفرین دختر باهوش!</h1><p class="description">البته یه نفر هست که از همه خاص‌تره... و اون خودِ تویی رها! ❤️</p>
       <div class="cute-card"><p>ولی هنوز سورپرایز اصلی رو ندیدی...</p></div>
-      <button class="main-btn" onclick="startSurprise()">سورپرایزمو نشون بده! 💗</button>
+      <button class="main-btn" onclick="nextScreen(4)">یه چیز دیگه هم برات دارم ←</button>
     </section>
     <section class="screen" id="screen4">
+      <div class="top-label">A FEW WORDS FOR YOU · 02</div>
+      <div class="bear">✉️</div>
+      <h1>سه تا یادداشت کوچولو</h1>
+      <p class="description">هر کدوم رو که دوست داشتی باز کن؛ هر کدوم یه حرف جدا برای تو داره.</p>
+      <div class="note-grid">
+        <button class="note-tile" type="button" data-note="note-one"><span>☀️</span><strong>برای روزای خوب</strong><small>بازش کن</small></button>
+        <button class="note-tile" type="button" data-note="note-two"><span>🌙</span><strong>برای روزای سخت</strong><small>بازش کن</small></button>
+        <button class="note-tile" type="button" data-note="note-three"><span>✦</span><strong>یه یادآوری</strong><small>بازش کن</small></button>
+      </div>
+      <div class="note-reveal" id="note-one">امیدوارم روزای خوبت اون‌قدر زیاد باشن که فرصت شمردنشون رو نداشته باشی. ♡</div>
+      <div class="note-reveal" id="note-two">اگه یه روز همه‌چی سخت شد، یادت باشه لازم نیست همیشه قوی باشی؛ فقط با خودت مهربون بمون.</div>
+      <div class="note-reveal" id="note-three">از بین این همه آدم و اتفاق، بودنت برای من یه چیز معمولی و ساده نیست. ✨</div>
+      <p class="note-counter" id="note-counter">۰ از ۳ یادداشت باز شده</p>
+      <button class="main-btn" id="notes-next" type="button" disabled>اول هر سه یادداشت رو بخون</button>
+    </section>
+    <section class="screen" id="screen5">
       <div class="top-label">LOADING LOVE...</div><div class="bear">🎁</div>
       <h1>یه لحظه چشماتو باز نگه دار!</h1><div class="countdown" id="countdown">3</div><p class="description">Preparing something special for raha...</p>
     </section>
