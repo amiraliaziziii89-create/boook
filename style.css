@@ -213,13 +213,7 @@ h1{color:#183b55}
   touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
 }
-@media(max-width:600px){
-  body{padding:10px}
-  .screen{padding-left:20px;padding-right:20px}
-  #screen2 .button-group{gap:14px}
-  #screen2 .main-btn,#screen2 .soft-btn{width:100%;max-width:285px;min-height:54px}
-  #screen2 .soft-btn{transform:none!important}
-}
+
 
 /* Telegram-inspired blue refresh */
 :root{--ink:#203447;--muted:#617d91;--cream:#edf7fd;--paper:#ffffff;--butter:#cdeaff;--orange:#229ed9;--coral:#168ac4;--line:#cfe6f4;--shadow:0 24px 70px rgba(24,116,164,.16)}
@@ -250,3 +244,8 @@ body{background:radial-gradient(circle at 12% 10%,#c6e7fa 0,transparent 32%),rad
  #screen2 .button-group{min-height:150px;overflow:visible}
  #runBtn{max-width:190px}
 }
+
+/* Mobile touch fix for the playful dodge button */
+#runBtn{touch-action:none!important;transform-origin:center center;will-change:transform;transition:transform .22s cubic-bezier(.2,.8,.2,1)!important;position:relative;z-index:5;}
+#screen2 .button-group{overflow:visible!important;}
+@media(max-width:600px){#screen2 .soft-btn{width:auto;max-width:190px;min-height:54px;}}
