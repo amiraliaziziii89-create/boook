@@ -72,4 +72,4 @@ document.querySelectorAll(".promise-card").forEach(card=>{
     }
   });
 });
-document.getElementById("promise-next").addEventListener("click",()=>nextScreen(7));
+document.getElementById("promise-next").addEventListener("click",startSurprise);
