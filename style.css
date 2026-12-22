@@ -110,3 +110,113 @@ body{background:radial-gradient(circle at 8% 12%,#d9edff 0,transparent 30%),radi
 #screen10{overflow:visible;min-height:0;justify-content:flex-start;padding-top:30px;padding-bottom:34px;}
 #screen10 .kiss-btn{display:block;visibility:visible;opacity:1;margin:8px auto 0;position:relative;z-index:3;}
 @media(max-width:600px){#screen10{min-height:calc(100svh - 24px);}}
+
+
+/* Telegram-inspired sky-blue refresh */
+:root{
+  --ink:#203447;
+  --muted:#647b8e;
+  --cream:#edf7ff;
+  --paper:#ffffff;
+  --butter:#cceaff;
+  --orange:#279bd5;
+  --coral:#168ac7;
+  --line:#d4eafa;
+  --shadow:0 22px 65px rgba(32,126,177,.16);
+}
+html{background:#dcefff}
+body{
+  background:
+    radial-gradient(circle at 8% 10%,#c5e6ff 0,transparent 34%),
+    radial-gradient(circle at 92% 88%,#e8f5ff 0,transparent 34%),
+    linear-gradient(145deg,#e4f3ff,#f5faff);
+  color:var(--ink);
+}
+.screen{
+  background:rgba(255,255,255,.96);
+  border:1px solid #fff;
+  box-shadow:0 22px 65px rgba(30,122,174,.14);
+}
+.screen:before{border-color:rgba(113,185,226,.25)}
+.screen:after{color:#299bd6}
+.top-label{
+  color:#147eb5;
+  background:#e1f3ff;
+  border-color:#c5e7fa;
+}
+h1{color:#183b55}
+.description{color:#637d91}
+.cute-card,.final-card{
+  background:linear-gradient(135deg,#eaf7ff,#f7fbff);
+  border-color:#d3eafa;
+}
+.main-btn{
+  background:linear-gradient(135deg,#36afe9,#168ac7);
+  box-shadow:0 7px 0 #126e9f,0 13px 24px rgba(31,143,199,.22);
+}
+.main-btn:hover{
+  box-shadow:0 9px 0 #126e9f,0 16px 27px rgba(31,143,199,.25);
+}
+.main-btn:active{box-shadow:0 3px 0 #126e9f}
+.soft-btn{
+  background:#e8f5ff;
+  color:#147eb5;
+  border:1px solid #c5e7fa;
+  box-shadow:0 5px 0 #b9dced;
+}
+.soft-btn.giggle{
+  background:#d7efff;
+  color:#126e9f;
+  border-color:#a9d8f3;
+  box-shadow:0 5px 0 #a9d0e8;
+}
+.note-tile,.promise-card,.comfort-choice{
+  background:linear-gradient(150deg,#f1f9ff,#fff);
+  border-color:#d3eafa;
+  color:#31536d;
+}
+.note-tile.opened,.promise-card.checked,.comfort-choice.chosen{
+  background:#e5f4ff;
+  border-color:#83c8ed;
+}
+.note-reveal,.comfort-message{
+  background:#f3faff;
+  border-color:#d5eafa;
+  color:#355a74;
+}
+.countdown{color:#168ac7;text-shadow:0 5px 20px #b8e2fa}
+.letter-content{
+  background:linear-gradient(145deg,#f2faff,#fff);
+  border-color:#d3eafa;
+}
+.letter-content h2,.english-message,.signature{color:#168ac7}
+.envelope-back,.envelope-front{background:#269bd6}
+.envelope-flap{background:#a9ddfa}
+.envelope-heart{color:#fff}
+.heart{color:#299bd6}
+.hug-note{
+  background:linear-gradient(135deg,#e8f6ff,#f7fbff);
+  border-color:#9bd1ef;
+  color:#187fae;
+}
+.hug-message{color:#54758d}
+.hug-emoji{filter:drop-shadow(0 10px 12px #82c7e855)}
+.promise-card span{color:#168ac7}
+.promise-card b{color:#168ac7}
+.promise-card.checked b{color:#0879b5}
+#screen2 .button-group{gap:13px}
+#screen2 .soft-btn{
+  width:min(100%,285px);
+  min-height:52px;
+  position:relative;
+  z-index:2;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+@media(max-width:600px){
+  body{padding:10px}
+  .screen{padding-left:20px;padding-right:20px}
+  #screen2 .button-group{gap:14px}
+  #screen2 .main-btn,#screen2 .soft-btn{width:100%;max-width:285px;min-height:54px}
+  #screen2 .soft-btn{transform:none!important}
+}
